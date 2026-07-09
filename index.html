@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roast My Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --bg: #14100D;
+    --panel: #1E1812;
+    --panel-2: #241C14;
+    --ember: #FF5A2E;
+    --ember-dim: #C7431E;
+    --mustard: #F2B705;
+    --chalk: #F5EFE3;
+    --ash: #948A7C;
+    --line: #34281C;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 20% -10%, rgba(255,90,46,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(242,183,5,0.06), transparent 60%);
+    color: var(--chalk);
+    font-family: 'Work Sans', sans-serif;
+    min-height: 100vh;
+    padding: 48px 20px 80px;
+  }
+
+  .wrap{ max-width: 640px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    color: var(--ember);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--ember); display:inline-block; }
+
+  h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size: clamp(44px, 9vw, 76px);
+    line-height: 0.95;
+    letter-spacing: 0.5px;
+    margin: 0 0 14px;
+    color: var(--chalk);
+    text-transform: uppercase;
+  }
+  h1 span{ color: var(--ember); }
+
+  .sub{
+    color: var(--ash);
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 460px;
+    margin-bottom: 40px;
+  }
+
+  /* ---------- Form panel ---------- */
+  .panel{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px;
+    position: relative;
+  }
+  .panel::before{
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--mustard), var(--ember));
+  }
+
+  .label{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 12px;
+    display:block;
+  }
+
+  .level-row{ display:flex; gap:8px; margin-bottom:24px; }
+  .level-btn{
+    flex:1;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--ash);
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .level-btn:hover{ color: var(--chalk); border-color: var(--ash); }
+  .level-btn.active{
+    background: var(--ember);
+    border-color: var(--ember);
+    color: #1A0E08;
+    font-weight: 700;
+  }
+  .level-btn.active[data-level="brutal"]{ background: var(--ember); }
+
+  input[type="text"]{
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--chalk);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14.5px;
+    padding: 12px 14px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+  input[type="text"]::placeholder{ color: #5C5348; }
+  input[type="text"]:focus{ outline: 2px solid var(--ember); outline-offset: -1px; }
+
+  .field-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .field-grid select{ margin-bottom: 0; }
+  .field-grid .full{ grid-column: 1 / -1; }
+
+  .section-divider{
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0 0 24px;
+  }
+
+  select{
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--chalk);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14.5px;
+    padding: 12px 14px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23948A7C' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+  }
+  select:focus{ outline: 2px solid var(--ember); outline-offset: -1px; }
+
+  textarea{
+    width: 100%;
+    min-height: 220px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--chalk);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+    padding: 16px;
+    resize: vertical;
+    margin-bottom: 20px;
+  }
+  textarea::placeholder{ color: #5C5348; }
+  textarea:focus{ outline: 2px solid var(--ember); outline-offset: -1px; }
+
+  .cta{
+    width: 100%;
+    background: var(--ember);
+    color: #1A0E08;
+    border: none;
+    font-family:'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .cta:hover{ background: #FF6E45; }
+  .cta:active{ transform: scale(0.98); }
+  .cta:disabled{ background: var(--ash); cursor: not-allowed; }
+  .cta:focus-visible{ outline: 2px solid var(--mustard); outline-offset: 2px; }
+
+  .error{
+    color: var(--ember);
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    margin-top: 14px;
+    display:none;
+  }
+
+  /* ---------- Loading ---------- */
+  #loading-view{ display:none; text-align:center; padding: 60px 0; }
+  .bell{
+    font-family:'Anton', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--mustard);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: pulse 1.1s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
+  .loading-sub{ color: var(--ash); font-family:'Space Mono', monospace; font-size: 13px; }
+
+  /* ---------- Result view ---------- */
+  #result-view{ display:none; }
+
+  .meter-row{
+    display:flex;
+    align-items:center;
+    gap: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .flame-box{ width: 54px; height: 78px; position: relative; flex-shrink:0; }
+  .flame-box svg{ position:absolute; top:0; left:0; width:100%; height:100%; }
+  #flame-fill{ clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(.2,.8,.2,1); }
+
+  .meter-text{ flex:1; }
+  .meter-label{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ash);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .meter-score{
+    font-family:'Anton', sans-serif;
+    font-size: 34px;
+    color: var(--chalk);
+  }
+  .meter-score span{ color: var(--ember); font-size: 20px; }
+
+  .combo{ margin-bottom: 24px; }
+  .section-heading{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mustard);
+  }
+  .section-heading:first-child{ margin-top: 0; }
+  .section-heading::after{
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .round{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ember);
+    border-radius: 3px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .round-tag{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ember);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .round-tag .round-num{ color: var(--mustard); }
+  .round-line{ font-size: 16px; line-height: 1.5; color: var(--chalk); }
+
+  .verdict{
+    background: linear-gradient(90deg, rgba(242,183,5,0.08), rgba(255,90,46,0.08));
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-family: 'Anton', sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+    color: var(--mustard);
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .verdict-tag{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ash);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .cutman{
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 22px 24px;
+    margin-bottom: 28px;
+  }
+  .cutman-title{
+    font-family:'Anton', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--mustard);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .cutman ul{ margin:0; padding-left: 18px; }
+  .cutman li{ font-size: 14.5px; line-height: 1.6; color: var(--ash); margin-bottom: 8px; }
+  .cutman li::marker{ color: var(--mustard); }
+
+  .again{
+    width: 100%;
+    background: transparent;
+    color: var(--chalk);
+    border: 1px solid var(--ash);
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .again:hover{ border-color: var(--chalk); }
+
+  @media (prefers-reduced-motion: reduce){
+    .bell{ animation: none; }
+    #flame-fill{ transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Buildathon Demo</div>
+  <h1>Roast My<br><span>Resume</span></h1>
+  <p class="sub">Step into the ring. Paste your resume, pick how hard you want to get hit, and we'll go round by round — Summary, Experience, Skills, Hobbies, whatever you've got — then patch you up with real advice.</p>
+
+  <div id="register-view" class="panel">
+    <label class="label">Your Name</label>
+    <input type="text" id="name-input" placeholder="e.g. Alex">
+
+    <label class="label">Email</label>
+    <input type="text" id="email-input" placeholder="e.g. alex@example.com">
+
+    <button class="cta" id="register-btn">Enter the Ring →</button>
+    <div class="error" id="register-error"></div>
+  </div>
+
+  <div id="form-view" class="panel" style="display:none;">
+    <div class="field-grid">
+      <div>
+        <label class="label">Gender <span style="opacity:0.6">(for roast-targeting accuracy only)</span></label>
+        <select id="gender-select">
+          <option value="Man" selected>Man</option>
+          <option value="Woman">Woman</option>
+          <option value="Non-binary">Non-binary</option>
+          <option value="Prefer not to say">Prefer not to say — mystery contender</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">Age</label>
+        <select id="age-select">
+          <option value="18-22" selected>18–22 — LinkedIn account is 3 weeks old</option>
+          <option value="23-28">23–28 — Still says "recent grad" unironically</option>
+          <option value="29-35">29–35 — Googling "is it too late to change careers"</option>
+          <option value="36-45">36–45 — Fluent in passive-aggressive email</option>
+          <option value="46+">46+ — Remembers when LinkedIn was optional</option>
+        </select>
+      </div>
+      <div class="full">
+        <label class="label">Experience</label>
+        <select id="experience-select">
+          <option value="0-1 years" selected>0–1 yrs — Fresh out of the oven</option>
+          <option value="2-4 years">2–4 yrs — Knows enough to be dangerous</option>
+          <option value="5-9 years">5–9 yrs — Middle management energy</option>
+          <option value="10-15 years">10–15 yrs — Has seen some things</option>
+          <option value="15+ years">15+ yrs — Could retire but won't</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <label class="label">Roast Level</label>
+    <div class="level-row" id="level-row">
+      <button class="level-btn" data-level="gentle">Gentle</button>
+      <button class="level-btn active" data-level="medium">Medium</button>
+      <button class="level-btn" data-level="brutal">Brutal</button>
+    </div>
+
+    <label class="label">Section to Roast</label>
+    <select id="section-select">
+      <option value="all" selected>All Sections (full match, round by round)</option>
+      <option value="Summary">Summary / Objective</option>
+      <option value="Experience">Experience / Work History</option>
+      <option value="Education">Education</option>
+      <option value="Skills">Skills</option>
+      <option value="Projects">Projects</option>
+      <option value="Certifications">Certifications</option>
+      <option value="Hobbies">Hobbies / Interests</option>
+    </select>
+
+    <label class="label">Your Resume (paste as text)</label>
+    <textarea id="resume-input" placeholder="Paste your resume text here... e.g.
+John Smith
+Objective: Seeking a challenging position where I can utilize my skills...
+Experience: Synergized cross-functional deliverables..."></textarea>
+
+    <button class="cta" id="roast-btn">Ring the Bell →</button>
+    <div class="error" id="error-msg"></div>
+  </div>
+
+  <div id="loading-view">
+    <div class="bell">Ding ding ding</div>
+    <div class="loading-sub" id="loading-text">Studying your bullet points...</div>
+  </div>
+
+  <div id="result-view">
+    <div class="meter-row">
+      <div class="flame-box">
+        <svg viewBox="0 0 40 58" fill="none">
+          <path d="M20 2C20 2 8 16 8 30C8 41 13.5 47 20 47C26.5 47 32 41 32 30C32 24 29 19 26 16C26.5 22 24 24 22 24C24 18 22 10 16 6C18 12 15 16 13 18C10 21 9 25 9 29" stroke="#48392A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="flame-fill" viewBox="0 0 40 58" fill="none">
+          <defs>
+            <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#F2B705"/>
+              <stop offset="100%" stop-color="#FF5A2E"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 2C20 2 8 16 8 30C8 41 13.5 47 20 47C26.5 47 32 41 32 30C32 24 29 19 26 16C26.5 22 24 24 22 24C24 18 22 10 16 6C18 12 15 16 13 18C10 21 9 25 9 29" fill="url(#flameGrad)"/>
+        </svg>
+      </div>
+      <div class="meter-text">
+        <div class="meter-label">Burn Meter</div>
+        <div class="meter-score" id="score-display">–<span>/10</span></div>
+      </div>
+    </div>
+
+    <div class="combo" id="combo-container"></div>
+
+    <div class="cutman">
+      <div class="cutman-title">Cutman's Notes</div>
+      <ul id="tips-list"></ul>
+    </div>
+
+    <button class="again" id="again-btn">Go Another Round</button>
+  </div>
+
+</div>
+
+<script>
+  let selectedLevel = 'medium';
+  let selectedSection = 'all';
+  let registeredName = '';
+  let registeredEmail = '';
+
+  function isValidEmail(email){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  document.getElementById('register-btn').addEventListener('click', () => {
+    const name = document.getElementById('name-input').value.trim();
+    const email = document.getElementById('email-input').value.trim();
+    const errorEl = document.getElementById('register-error');
+    errorEl.style.display = 'none';
+
+    if(!name){
+      errorEl.textContent = "We need a name to call you out by.";
+      errorEl.style.display = 'block';
+      return;
+    }
+    if(!isValidEmail(email)){
+      errorEl.textContent = "That doesn't look like a real email — try again.";
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    registeredName = name;
+    registeredEmail = email;
+    showView('form');
+  });
+
+  document.getElementById('section-select').addEventListener('change', (e) => {
+    selectedSection = e.target.value;
+  });
+
+  document.getElementById('level-row').addEventListener('click', (e) => {
+    const btn = e.target.closest('.level-btn');
+    if(!btn) return;
+    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedLevel = btn.dataset.level;
+  });
+
+  const loadingMessages = [
+    "Reading the resume section by section...",
+    "Counting how many times you said 'synergy'...",
+    "Splitting this into rounds...",
+    "Warming up the gloves..."
+  ];
+
+  function cycleLoadingText(){
+    let i = 0;
+    const el = document.getElementById('loading-text');
+    el.textContent = loadingMessages[0];
+    return setInterval(() => {
+      i = (i + 1) % loadingMessages.length;
+      el.textContent = loadingMessages[i];
+    }, 1400);
+  }
+
+  async function getRoast(resumeText, level, section, profile){
+    // All prompt-building now lives server-side in api/roast.js.
+    // This keeps the Anthropic API key off the client entirely.
+    const response = await fetch("/api/roast", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ resumeText, level, section, profile })
+    });
+
+    if(!response.ok){
+      const errBody = await response.json().catch(() => ({}));
+      throw new Error(errBody.error || ("API request failed: " + response.status));
+    }
+
+    return await response.json();
+  }
+
+  function renderResult(result){
+    const score = Math.max(1, Math.min(10, Math.round(result.score)));
+    document.getElementById('score-display').innerHTML = score + '<span>/10</span>';
+
+    // animate flame fill: 0 score = fully clipped (empty), 10 = no clip (full)
+    requestAnimationFrame(() => {
+      const fillPercent = 100 - (score * 10);
+      document.getElementById('flame-fill').style.clipPath = `inset(${fillPercent}% 0 0 0)`;
+    });
+
+    const combo = document.getElementById('combo-container');
+    const sections = Array.isArray(result.sections) ? result.sections : [];
+    let roundNum = 0;
+    combo.innerHTML = sections.map(sec => {
+      const points = Array.isArray(sec.points) ? sec.points : [];
+      const pointsHtml = points.map(p => {
+        roundNum++;
+        return `
+          <div class="round">
+            <div class="round-tag"><span class="round-num">Round ${roundNum}</span> · ${escapeHtml(p.label || '')}</div>
+            <div class="round-line">${escapeHtml(p.roast || '')}</div>
+          </div>
+        `;
+      }).join('');
+      return `<div class="section-heading">${escapeHtml(sec.section || '')}</div>${pointsHtml}`;
+    }).join('') + (result.verdict ? `
+      <div class="verdict">
+        <div class="verdict-tag">Final Bell</div>
+        ${escapeHtml(result.verdict)}
+      </div>
+    ` : '');
+
+    const tipsList = document.getElementById('tips-list');
+    tipsList.innerHTML = (result.tips || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function showView(view){
+    document.getElementById('register-view').style.display = view === 'register' ? 'block' : 'none';
+    document.getElementById('form-view').style.display = view === 'form' ? 'block' : 'none';
+    document.getElementById('loading-view').style.display = view === 'loading' ? 'block' : 'none';
+    document.getElementById('result-view').style.display = view === 'result' ? 'block' : 'none';
+  }
+
+  document.getElementById('roast-btn').addEventListener('click', async () => {
+    const text = document.getElementById('resume-input').value.trim();
+    const errorEl = document.getElementById('error-msg');
+    errorEl.style.display = 'none';
+
+    if(text.length < 30){
+      errorEl.textContent = "Paste a bit more resume text — we need something to work with.";
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    showView('loading');
+    const interval = cycleLoadingText();
+
+    const profile = {
+      name: registeredName,
+      gender: document.getElementById('gender-select').value,
+      age: document.getElementById('age-select').value,
+      experience: document.getElementById('experience-select').value
+    };
+
+    try{
+      const result = await getRoast(text, selectedLevel, selectedSection, profile);
+      clearInterval(interval);
+      renderResult(result);
+      showView('result');
+    }catch(err){
+      clearInterval(interval);
+      showView('form');
+      errorEl.textContent = "The roast fizzled out — something went wrong. Try again.";
+      errorEl.style.display = 'block';
+      console.error(err);
+    }
+  });
+
+  document.getElementById('again-btn').addEventListener('click', () => {
+    showView('form');
+  });
+</script>
+</body>
+</html>
